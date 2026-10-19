@@ -1,0 +1,7 @@
+tensorflow==2.21.0
+mediapipe==1.0.1
+opencv-contrib-python
+scikit-learn
+matplotlib
+numpy
+pyserial

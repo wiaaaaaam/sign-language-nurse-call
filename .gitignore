@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Recorded training data (personal landmark recordings - back up separately)
+data/
+
+# Old TensorFlow logs
+logs/
+
+# Editor / OS files
+.vscode/
+Thumbs.db
+desktop.ini

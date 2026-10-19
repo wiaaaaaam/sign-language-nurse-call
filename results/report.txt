@@ -1,0 +1,13 @@
+Test accuracy: 93.3%
+
+              precision    recall  f1-score   support
+
+        Idle      0.875     0.778     0.824         9
+        Help      1.000     1.000     1.000         9
+    Medicine      1.000     0.889     0.941         9
+        Pain      1.000     1.000     1.000         9
+       Water      0.818     1.000     0.900         9
+
+    accuracy                          0.933        45
+   macro avg      0.939     0.933     0.933        45
+weighted avg      0.939     0.933     0.933        45
