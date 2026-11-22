@@ -1,0 +1,10 @@
+:root{
+  --r-xs:6px;
+  --r-sm:8px;
+  --r-md:10px;
+  --r-lg:12px;   /* inner tiles, list rows, inputs */
+  --r-xl:16px;   /* the default card */
+  --r-2xl:20px;  /* shell panels, feature tiles */
+  --r-3xl:28px;  /* app shell outer frame */
+  --r-full:999px;
+}

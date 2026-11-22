@@ -85,7 +85,7 @@ def main():
     keras.utils.set_random_seed(SEED)
     X, y = load_data()
 
-    # 70% train, 15% validation (decides when to stop), 15% test (final honest score)
+    # 70% train, 15% validation, 15% test
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.15, stratify=y, random_state=SEED)
     X_train, X_val, y_train, y_val = train_test_split(

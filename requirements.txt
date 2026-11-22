@@ -5,3 +5,6 @@ scikit-learn
 matplotlib
 numpy
 pyserial
+Flask
+pytest
+cryptography    # only needed for HTTPS on the dashboard

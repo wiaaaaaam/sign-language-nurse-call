@@ -1,0 +1,45 @@
+{% extends "station.html" %}
+{% from "components.html" import icon, kpi_card, section_header, select_chip %}
+{% block title %}Activity Log · Sign Language Call System{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Activity Log</h1>
+  <p>Every message and acknowledgement in the shared queue.</p>
+</div>
+
+<div class="filters" role="search" aria-label="Filter activity">
+  {{ select_chip("fDate", "Date", "Today", [{"value": "today", "label": "Today"}, {"value": "yesterday", "label": "Yesterday"}, {"value": "week", "label": "This week"}, {"value": "month", "label": "Last 30 days"}, {"value": "all", "label": "All time"}], "calendar-days") }}
+  {{ select_chip("fRoom", "Room", "All Rooms", [{"value": "", "label": "All Rooms"}], "bed") }}
+  {{ select_chip("fStatus", "Status", "All Statuses", [{"value": "", "label": "All Statuses"}, {"value": "waiting", "label": "Needs Acknowledgement"}, {"value": "notreceived", "label": "Not Received At Station"}, {"value": "acknowledged", "label": "Acknowledged"}], "filter") }}
+  <label class="search-field">{{ icon("search") }}<span class="sr-only">Search messages</span><input type="search" id="fSearch" placeholder="Search messages or rooms" autocomplete="off"></label>
+</div>
+
+<div class="kpi-row">
+  {{ kpi_card("statReceived", "Messages", "received", tone="info", note="Today", note_id="statReceivedNote", action="all", action_label="Show all messages") }}
+  {{ kpi_card("statAcked", "Messages", "acknowledged", tone="ack", note="Today", note_id="statAckedNote", action="acknowledged", action_label="Show acknowledged messages") }}
+  {{ kpi_card("statLongest", "Longest", "response", tone="lavender", action="longest", action_label="Show the message with the longest response") }}
+</div>
+
+<div class="row-wrap">
+  <div class="grid-cell chart-cell">
+    <section class="card">
+      <div class="chart-head">
+        <h2 class="chart-head__title">Messages By Hour</h2>
+        <span class="chart-head__sub" id="chartSubtitle"></span>
+      </div>
+      <div class="chart-body" id="byHour"></div>
+    </section>
+  </div>
+  <div class="grid-cell freq-cell">
+    <section class="card">
+      <div class="chart-head chart-head--stack">
+        <h2 class="chart-head__title">Most Frequent Messages</h2>
+        <span class="chart-head__sub" id="freqSubtitle">Counted from the messages patients signed</span>
+      </div>
+      <div class="frequent" id="frequent"></div>
+    </section>
+  </div>
+</div>
+
+<div id="logDays" class="log-days"></div>
+{% endblock %}

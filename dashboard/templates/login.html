@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "components.html" import icon %}
+{% block title %}Sign In · Sign Language Call System{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">{% endblock %}
+{% block body %}
+<div class="login">
+  <div class="login-frame">
+    <div class="login-photo">
+      <img src="{{ url_for('static', filename='img/signin-photo.jpg') }}" alt="A nurse in teal scrubs gently holding a patient’s hand">
+    </div>
+
+    <main class="login-main">
+      <form class="login-form" method="post" action="{{ url_for('login') }}" novalidate>
+        <div class="login-brand"><img class="brand-logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt=""><span>Sign Language Call System</span></div>
+        <h1 class="login-title">Nurse sign in</h1>
+        <p class="login-lede">Welcome back. Enter your staff ID and password.</p>
+        <input type="hidden" name="next" value="{{ next_url }}">
+
+        {% if error %}<div class="login-alert" id="loginError" role="alert"><span class="login-alert__mark" aria-hidden="true">!</span><span>{{ error }}</span></div>{% endif %}
+        {% if no_accounts %}<div class="login-alert login-alert--warning" role="status"><span class="login-alert__mark" aria-hidden="true">!</span><span><strong>No staff accounts yet.</strong> Create one on the bedside laptop:<br><code>python manage_staff.py add nurse01</code></span></div>{% endif %}
+
+        <label class="login-label" for="staffId">Staff ID</label>
+        <input class="login-input" id="staffId" name="staff_id" value="{{ staff_value }}" maxlength="40"
+               placeholder="e.g. nurse01" autocomplete="username" autocapitalize="none" spellcheck="false" required
+               {% if error %}aria-invalid="true" aria-describedby="loginError"{% endif %}>
+
+        <label class="login-label login-label--gap" for="password">Password</label>
+        <div class="login-password">
+          <input class="login-input" id="password" name="password" type="password" maxlength="200"
+                 placeholder="Enter your password" autocomplete="current-password" required
+                 {% if error %}aria-invalid="true"{% endif %}>
+          <button type="button" class="login-password__toggle" id="passwordToggle" aria-label="Show password" aria-pressed="false">
+            {{ icon("eye", "login-password__show") }}{{ icon("eye-off", "login-password__hide") }}
+          </button>
+        </div>
+
+        <button type="submit" class="login-submit">Sign in</button>
+
+        <p class="login-note">{{ icon("lock") }}Staff only · locks for {{ config.LOGIN_LOCK_SECONDS }} s after {{ config.LOGIN_MAX_TRIES }} wrong passwords</p>
+      </form>
+    </main>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var input = document.getElementById("password"), toggle = document.getElementById("passwordToggle");
+    toggle.addEventListener("click", function () {
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      toggle.setAttribute("aria-pressed", show ? "true" : "false");
+      toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      input.focus();
+    });
+    // Hide the password again before leaving the page, so it is never left showing on a shared screen
+    input.form.addEventListener("submit", function () { input.type = "password"; });
+  })();
+</script>
+{% endblock %}

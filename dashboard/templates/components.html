@@ -1,0 +1,66 @@
+{# Clinic Console design-system components as Jinja macros. JS mirrors these in static/js/app.js. #}
+
+{% macro icon(name, cls="") -%}
+<svg class="icon {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro badge(label, tone="neutral", icon_name=None, size="md") -%}
+<span class="badge badge--{{ tone }}{% if size == 'sm' %} badge--sm{% endif %}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}{{ label }}</span>
+{%- endmacro %}
+
+{% macro stat_card(label, icon_name, tone="accent", value_id=None, note_id=None, value="—", note="") -%}
+<div class="grid-cell stat-cell">
+  <section class="card stat-card">
+    <span class="tile stat-card__tile">{{ icon(icon_name) }}</span>
+    <div class="stat-card__text">
+      <span class="stat-card__label">{{ label }}</span>
+      <span class="stat-card__note"{% if note_id %} id="{{ note_id }}"{% endif %}>{{ note }}</span>
+    </div>
+    <div class="stat-card__value figure"{% if value_id %} id="{{ value_id }}"{% endif %}>{{ value }}</div>
+  </section>
+</div>
+{%- endmacro %}
+
+{# Summary card: big number on the left, two-line label beside it, optional small note. #}
+{% macro kpi_card(value_id, line1, line2, tone="plain", note=None, note_id=None, value="—", action=None, action_label=None) -%}
+{% if action %}<button type="button" class="kpi kpi--{{ tone }} kpi--action" data-kpi-action="{{ action }}" aria-label="{{ action_label }}">{% else %}<section class="kpi kpi--{{ tone }}">{% endif %}
+  <div class="kpi__value figure" id="{{ value_id }}">{{ value }}</div>
+  <div class="kpi__text">
+    <div class="kpi__label">{{ line1 }}<br>{{ line2 }}</div>
+    {% if note or note_id %}<div class="kpi__note"{% if note_id %} id="{{ note_id }}"{% endif %}>{{ note or "" }}</div>{% endif %}
+  </div>
+  {% if action %}<span class="kpi__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>{% endif %}
+{% if action %}</button>{% else %}</section>{% endif %}
+{%- endmacro %}
+
+{% macro section_header(title, icon_name, subtitle=None, subtitle_id=None, size="md", tag="h2", title_id=None) -%}
+<div class="section-header{% if size == 'lg' %} section-header--lg{% endif %}">
+  {% if icon_name %}<span class="tile{% if size == 'lg' %} tile--lg{% endif %}">{{ icon(icon_name) }}</span>{% endif %}
+  <div class="section-header__text">
+    <{{ tag }} class="section-header__title"{% if title_id %} id="{{ title_id }}"{% endif %}>{{ title }}</{{ tag }}>
+    {% if subtitle or subtitle_id %}<span class="section-header__subtitle"{% if subtitle_id %} id="{{ subtitle_id }}"{% endif %}>{{ subtitle or "" }}</span>{% endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro select_chip(id, label, value, options, icon_name) -%}
+<div class="select-chip" data-select="{{ id }}">
+  <button type="button" class="select-chip__button" aria-haspopup="listbox" aria-expanded="false" aria-controls="{{ id }}-menu">
+    {{ icon(icon_name) }}<span class="select-chip__label">{{ label }}</span><span class="select-chip__value">{{ value }}</span>{{ icon("chevron-down", "select-chip__chevron") }}
+  </button>
+  <ul class="select-chip__menu" id="{{ id }}-menu" role="listbox" aria-label="{{ label }}" hidden>
+    {% for o in options %}<li><button type="button" class="select-chip__option" role="option" data-value="{{ o.value }}" aria-selected="{{ 'true' if o.label == value else 'false' }}">{{ o.label }}</button></li>{% endfor %}
+  </ul>
+</div>
+{%- endmacro %}
+
+{% macro prototype_bar(chips) -%}
+{% if chips %}
+<nav class="proto-bar" aria-label="Prototype states">
+  <span class="proto-bar__title">Prototype</span>
+  {% for chip in chips %}
+    {% if chip %}<a href="{{ chip.href }}"{% if chip.active %} aria-current="true"{% endif %}>{{ chip.label }}</a>{% else %}<span class="proto-bar__rule" aria-hidden="true"></span>{% endif %}
+  {% endfor %}
+</nav>
+{% endif %}
+{%- endmacro %}

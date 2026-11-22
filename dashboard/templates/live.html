@@ -1,0 +1,59 @@
+{% extends "station.html" %}
+{% from "components.html" import icon, kpi_card, section_header %}
+{% block title %}Live Requests · Sign Language Call System{% endblock %}
+{% block content %}
+<div id="offline" aria-live="polite"></div>
+
+<div class="page-header">
+  <h1>Live Requests</h1>
+  <p>Messages signed at the bedside. One shared queue with the nurse station LCD.</p>
+</div>
+
+<div class="kpi-row" data-log-url="{{ url_for('station_log') }}">
+  {{ kpi_card("sumWaiting", "Awaiting", "acknowledgement", tone="waiting", action="waiting", action_label="Show waiting requests") }}
+  {{ kpi_card("sumAcked", "Acknowledged", "today", tone="ack", action="acknowledged", action_label="Show acknowledged requests") }}
+  {{ kpi_card("sumAvg", "Average", "response", tone="info", action="log", action_label="Open the activity log") }}
+</div>
+
+<div class="row-wrap row-wrap--top">
+  <div class="grid-cell queue-cell">
+    <section class="card card--flush queue" aria-labelledby="queueTitle">
+      <div class="queue__toolbar">
+        <h2 class="queue__title" id="queueTitle">Request Queue</h2>
+        <div class="tabs" role="tablist" aria-label="Filter requests">
+          <button type="button" class="tab" role="tab" data-tab="all" aria-selected="true">All</button>
+          <button type="button" class="tab" role="tab" data-tab="waiting" aria-selected="false">Waiting</button>
+          <button type="button" class="tab" role="tab" data-tab="acknowledged" aria-selected="false">Acknowledged</button>
+        </div>
+        <span class="queue__order">Oldest First</span>
+      </div>
+      <div class="queue__table" role="table" aria-labelledby="queueTitle">
+        <div class="sr-only" role="row"><span role="columnheader">Room</span><span role="columnheader">Patient's Message</span><span role="columnheader">Status</span></div>
+        <div id="queueBody" role="rowgroup"></div>
+        <div class="queue__empty" id="queueEmpty" hidden>
+          <span id="queueEmptyIcon">{{ icon("check", "queue__empty-icon") }}</span>
+          <div class="queue__empty-title" id="queueEmptyTitle">No Messages Waiting</div>
+          <div class="queue__empty-body" id="queueEmptyBody">New messages appear here the moment a patient signs at the bedside.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="station-side">
+    <section class="card" aria-labelledby="stationTitle">
+      {{ section_header("Nurse Station", None, title_id="stationTitle") }}
+      <div class="lcd-panel">
+        <div class="lcd" id="lcd" aria-label="Station display"><div id="lcd1">Nurse Station</div><div id="lcd2">No requests</div></div>
+        <div class="lcd-panel__buzzer" id="buzzer">{{ icon("bell-ring") }}<span id="buzzerLabel">Buzzer Off</span></div>
+        <div class="lcd-panel__button">Press the station button to acknowledge</div>
+      </div>
+      <p class="station-note">The LCD shows the oldest waiting message. Pressing the station button acknowledges it here as well.</p>
+    </section>
+
+    <section class="card" aria-labelledby="acksTitle">
+      {{ section_header("Recent Acknowledgements", None, title_id="acksTitle") }}
+      <div class="recent-acks" id="recentAcks"></div>
+    </section>
+  </div>
+</div>
+{% endblock %}

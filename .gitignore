@@ -2,9 +2,17 @@
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 
-# Recorded training data (personal landmark recordings - back up separately)
+# Personal training recordings (back up separately)
 data/
+
+# Databases, secret key and local settings (created on first run)
+database/
+
+# MediaPipe models (downloaded by src/download_models.py)
+models/*.task
+
 
 # Old TensorFlow logs
 logs/

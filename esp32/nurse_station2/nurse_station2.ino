@@ -1,10 +1,17 @@
 // =====================================================================
-//  NURSE STATION - Smart Sign Language Nurse Call System
+//  NURSE STATION - Smart Sign Language Nurse Call System  (v3)
 // ---------------------------------------------------------------------
 //  Receives requests from patient units (ESP-NOW), shows them on the
 //  LCD, and beeps until a nurse presses the acknowledge button.
 //  Several requests are queued; each button press clears the current
 //  one and shows the next.
+//
+//  When the button is pressed, an acknowledgement with the request
+//  number is sent back to the patient unit that sent the message, so
+//  the laptop can mark it as acknowledged in the database.
+//
+//  v3: messages carry a request number and up to 31 characters of
+//  text (the LCD still shows the first 16 characters of each line).
 //
 //  Wiring:  LCD 1602 I2C: GND-GND, VCC-VIN, SDA-D21, SCL-D22
 //           Buzzer:       red-D25, black-GND
@@ -26,14 +33,25 @@ const unsigned long NEW_BEEP_MS = 600;   // long beep when a new request arrives
 const unsigned long REMINDER_MS = 2000;  // short reminder beep every 2 s until acknowledged
 const unsigned long REMINDER_BEEP_MS = 150;
 
-// Message format - must be identical in patient_unit.ino
+// Message format - must be identical in patient_unit2.ino
+enum : uint8_t { MSG_ALERT = 1, MSG_ACK = 2, MSG_CHECK = 3 };
+
 struct AlertMsg {
+  uint8_t type;      // MSG_ALERT / MSG_CHECK (patient -> nurse) or MSG_ACK (nurse -> patient)
+  uint32_t id;       // request number from the database
   char room[8];
-  char sign[16];
+  char text[32];
+};
+
+// A received message plus the address of the patient unit that sent it
+struct Incoming {
+  AlertMsg msg;
+  uint8_t mac[6];
 };
 
 struct Request {
   AlertMsg msg;
+  uint8_t mac[6];              // who sent it, so the acknowledgement goes back there
   unsigned long receivedAt;
 };
 
@@ -54,11 +72,32 @@ unsigned long lastButtonChange = 0;
 // ---------- Radio: called automatically when a message arrives ----------
 void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int len) {
   if (len != sizeof(AlertMsg)) return;      // ignore anything that isn't ours
-  AlertMsg m;
-  memcpy(&m, data, sizeof(m));
-  m.room[sizeof(m.room) - 1] = '\0';
-  m.sign[sizeof(m.sign) - 1] = '\0';
-  xQueueSend(incoming, &m, 0);              // handled safely in loop()
+  Incoming in;
+  memcpy(&in.msg, data, sizeof(in.msg));
+  if (in.msg.type != MSG_ALERT) return;      // CHECK messages only test the link
+  in.msg.room[sizeof(in.msg.room) - 1] = '\0';
+  in.msg.text[sizeof(in.msg.text) - 1] = '\0';
+  memcpy(in.mac, info->src_addr, 6);
+  xQueueSend(incoming, &in, 0);             // handled safely in loop()
+}
+
+// ---------- Acknowledgement back to the patient unit ----------
+void sendAck(const Request &r) {
+  if (!esp_now_is_peer_exist(r.mac)) {
+    esp_now_peer_info_t peer = {};
+    memcpy(peer.peer_addr, r.mac, 6);
+    peer.channel = 0;
+    peer.encrypt = false;
+    if (esp_now_add_peer(&peer) != ESP_OK) {
+      Serial.println("Could not add patient unit - acknowledgement not sent");
+      return;
+    }
+  }
+  AlertMsg ack = r.msg;
+  ack.type = MSG_ACK;
+  if (esp_now_send(r.mac, (uint8_t *)&ack, sizeof(ack)) != ESP_OK) {
+    Serial.println("Acknowledgement not sent");
+  }
 }
 
 // ---------- Buzzer (non-blocking, so the button always responds) ----------
@@ -79,13 +118,14 @@ void updateBuzzer() {
 }
 
 // ---------- Request queue ----------
-void addRequest(const AlertMsg &m) {
-  Serial.printf("Request: room %s - %s\n", m.room, m.sign);
+void addRequest(const Incoming &in) {
+  const AlertMsg &m = in.msg;
+  Serial.printf("Request #%lu: room %s - %s\n", (unsigned long)m.id, m.room, m.text);
 
-  // Same room + same sign already waiting? Don't add it twice.
+  // Same room + same message already waiting? Don't add it twice.
   for (int i = 0; i < requestCount; i++) {
     if (strcmp(requests[i].msg.room, m.room) == 0 &&
-        strcmp(requests[i].msg.sign, m.sign) == 0) {
+        strcmp(requests[i].msg.text, m.text) == 0) {
       beep(NEW_BEEP_MS);
       return;
     }
@@ -95,6 +135,7 @@ void addRequest(const AlertMsg &m) {
     return;
   }
   requests[requestCount].msg = m;
+  memcpy(requests[requestCount].mac, in.mac, 6);
   requests[requestCount].receivedAt = millis();
   requestCount++;
 
@@ -105,8 +146,9 @@ void addRequest(const AlertMsg &m) {
 
 void acknowledgeCurrent() {
   if (requestCount == 0) return;
-  Serial.printf("Acknowledged: room %s - %s\n",
-                requests[0].msg.room, requests[0].msg.sign);
+  Serial.printf("Acknowledged #%lu: room %s - %s\n", (unsigned long)requests[0].msg.id,
+                requests[0].msg.room, requests[0].msg.text);
+  sendAck(requests[0]);
   for (int i = 1; i < requestCount; i++) requests[i - 1] = requests[i];
   requestCount--;
 
@@ -160,13 +202,13 @@ void updateScreen() {
   }
 
   const Request &r = requests[0];
-  char sign[16];
-  strncpy(sign, r.msg.sign, sizeof(sign));
-  sign[sizeof(sign) - 1] = '\0';
-  for (char *p = sign; *p; p++) *p = toupper(*p);
+  char text[32];
+  strncpy(text, r.msg.text, sizeof(text));
+  text[sizeof(text) - 1] = '\0';
+  for (char *p = text; *p; p++) *p = toupper(*p);
 
-  char line[32];
-  snprintf(line, sizeof(line), "ROOM %s: %s", r.msg.room, sign);
+  char line[48];
+  snprintf(line, sizeof(line), "ROOM %s: %s", r.msg.room, text);
   printLine(0, line);
 
   unsigned long secs = (millis() - r.receivedAt) / 1000;
@@ -200,7 +242,7 @@ void setup() {
     Serial.println("No LCD found - check wiring");
   }
 
-  incoming = xQueueCreate(MAX_REQUESTS, sizeof(AlertMsg));
+  incoming = xQueueCreate(MAX_REQUESTS, sizeof(Incoming));
 
   WiFi.mode(WIFI_STA);
   if (esp_now_init() != ESP_OK) {
@@ -217,8 +259,8 @@ void setup() {
 }
 
 void loop() {
-  AlertMsg m;
-  while (incoming && xQueueReceive(incoming, &m, 0) == pdTRUE) addRequest(m);
+  Incoming in;
+  while (incoming && xQueueReceive(incoming, &in, 0) == pdTRUE) addRequest(in);
 
   updateButton();
   updateBuzzer();

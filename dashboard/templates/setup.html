@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "components.html" import icon %}
+{% block title %}Bedside Setup · Sign Language Call System{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">{% endblock %}
+{% block body %}
+{# Same split card as the nurse sign-in: photo on the left, form on the right. #}
+<div class="login">
+  <div class="login-frame">
+    <div class="login-photo login-photo--setup">
+      <img src="{{ url_for('static', filename='img/setup-photo.jpg') }}" alt="A made hospital bed below a wall panel with a nurse call button">
+    </div>
+
+    <main class="login-main">
+      <form class="login-form" method="post" action="{{ url_for('bedside_setup') }}" novalidate>
+        <div class="login-brand"><img class="brand-logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt=""><span>Sign Language Call System</span></div>
+        <h1 class="login-title">Bedside setup</h1>
+        <p class="login-lede">Choose the room this unit is placed at. Staff only.</p>
+
+        <label class="login-label" for="room">Room number</label>
+        <input class="login-input login-input--room" id="room" name="room" value="{{ room_value }}" maxlength="7" inputmode="text"
+               autocomplete="off" autocapitalize="characters" spellcheck="false" required pattern="[A-Za-z0-9]{1,7}"
+               {% if error_field == "room" %}aria-invalid="true" aria-describedby="roomError"{% endif %}>
+
+        <div class="setup__staff">
+          <label class="login-label" for="staffId">Staff ID</label>
+          <input class="login-input" id="staffId" name="staff_id" value="{{ staff_value }}" maxlength="40"
+                 autocomplete="username" autocapitalize="none" spellcheck="false" required
+                 {% if error_field == "staff" %}aria-invalid="true" aria-describedby="roomError"{% endif %}>
+          <label class="login-label login-label--gap" for="password">Password</label>
+          <div class="login-password">
+            <input class="login-input" id="password" name="password" type="password" maxlength="200"
+                   autocomplete="current-password" required {% if error_field == "staff" %}aria-invalid="true"{% endif %}>
+            <button type="button" class="login-password__toggle" id="passwordToggle" aria-label="Show password" aria-pressed="false">
+              {{ icon("eye", "login-password__show") }}{{ icon("eye-off", "login-password__hide") }}
+            </button>
+          </div>
+        </div>
+
+        {% if error %}<div class="login-alert setup__error" id="roomError" role="alert"><span class="login-alert__mark" aria-hidden="true">!</span><span>{{ error }}</span></div>{% endif %}
+
+        <button type="submit" class="login-submit">Start</button>
+        <p class="login-note">Change the room number only when moving this unit to another room.</p>
+      </form>
+    </main>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var input = document.getElementById("password"), toggle = document.getElementById("passwordToggle");
+    toggle.addEventListener("click", function () {
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      toggle.setAttribute("aria-pressed", show ? "true" : "false");
+      toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      input.focus();
+    });
+    input.form.addEventListener("submit", function () { input.type = "password"; });
+  })();
+</script>
+{% endblock %}

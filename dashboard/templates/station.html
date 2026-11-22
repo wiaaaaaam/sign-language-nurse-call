@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "components.html" import icon %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/nurse.css') }}">{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="shell__rail">
+    <nav class="sidebar" aria-label="Nurse station">
+      <div class="sidebar__brand"><img class="brand-logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt=""><span class="sidebar__brand-full">Sign Language<br>Call System</span></div>
+      <a class="sidebar__item" href="{{ url_for('station_live') }}"{% if screen == 'live' %} aria-current="page"{% endif %} title="Live Requests">{{ icon("bell-ring") }}<span class="sidebar__label">Live Requests</span><span class="sidebar__count" id="navWaiting" hidden></span></a>
+      <a class="sidebar__item" href="{{ url_for('station_log') }}"{% if screen == 'log' %} aria-current="page"{% endif %} title="Activity Log">{{ icon("clipboard-list") }}<span class="sidebar__label">Activity Log</span></a>
+      <form class="sidebar__account" method="post" action="{{ url_for('logout') }}">
+        {% if staff_name %}<span class="sidebar__user"><span class="sidebar__user-label">Signed in as</span>{{ staff_name }}</span>{% endif %}
+        <button type="submit" class="sidebar__item sidebar__signout" title="Sign Out">{{ icon("log-out") }}<span class="sidebar__label">Sign Out</span></button>
+      </form>
+    </nav>
+  </div>
+
+  <main class="shell__main">
+    <header class="topbar">
+      <span class="topbar__title">{{ ward_label }}</span>
+      <div class="topbar__end">
+        <div class="pills" id="systemPills" role="group" aria-label="System status"></div>
+        <span class="topbar__rule" aria-hidden="true"></span>
+        <div class="topbar__clock">
+          <div class="topbar__time figure" id="clock">--:--:--</div>
+          <div class="topbar__date" id="dateLabel"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="notice" id="dataNotice" role="status" hidden></div>
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

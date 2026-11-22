@@ -1,0 +1,59 @@
+:root{
+  /* Neutrals — cool, faintly green-tinted (page grounds read as mint-grey, never blue-grey) */
+  --n-0:#FFFFFF;
+  --n-25:#F8FBFA;
+  --n-50:#F1F7F5;
+  --n-100:#E7EFEC;
+  --n-200:#D7E3DF;
+  --n-300:#B9C8C3;
+  --n-400:#8EA19B;
+  --n-500:#6B7F79;
+  --n-600:#4E605B;
+  --n-700:#36453F;
+  --n-800:#22302B;
+  --n-900:#0F1A17;
+
+  /* Teal — the brand primary */
+  --teal-50:#E6F4F1;
+  --teal-100:#C7E7E1;
+  --teal-200:#94D2C8;
+  --teal-300:#5DBAAD;
+  --teal-400:#2C9E90;
+  --teal-500:#0E8074;
+  --teal-600:#0B6B61;
+  --teal-700:#0A574F;
+  --teal-800:#124E45;
+  --teal-900:#0C342F;
+
+  /* Coral — the one warm accent, reserved for the single primary action on a view */
+  --coral-50:#FEEDE8;
+  --coral-100:#FBD3C6;
+  --coral-500:#F4663F;
+  --coral-600:#DE5330;
+
+  /* Semantic hues — clinical severity + status */
+  --red-50:#FDECEA;  --red-500:#E0453A;  --red-600:#C33429;
+  --orange-50:#FEF1E2; --orange-500:#F08A24;
+  --amber-50:#FDF6E0; --amber-500:#E3B81F;
+  --green-50:#E7F7F0; --green-500:#1FA971; --green-600:#168757;
+  --blue-50:#E8EFFD;  --blue-500:#2563EB;  --blue-600:#1D4FD7;
+  --violet-50:#EFEDFD; --violet-500:#6D5BE3;
+
+  /* Data-viz series, in plot order */
+  --series-1:var(--teal-500);
+  --series-2:var(--blue-500);
+  --series-3:var(--violet-500);
+  --series-4:var(--coral-500);
+  --series-5:var(--amber-500);
+  --series-6:var(--green-500);
+
+  /* Severity ramp (critical → stable) — used by triage bars, dot legends, cell grids */
+  --sev-critical:var(--red-500);
+  --sev-high:var(--orange-500);
+  --sev-medium:var(--amber-500);
+  --sev-stable:var(--green-500);
+
+  /* Gradients — only two in the system, both on dark/solid panels, never behind body text */
+  --grad-sidebar:linear-gradient(170deg,#2E5E55 0%,#1B4A43 48%,#0E8074 100%); /* @kind color */
+  --grad-feature:linear-gradient(135deg,var(--teal-400) 0%,var(--teal-600) 100%); /* @kind color */
+}

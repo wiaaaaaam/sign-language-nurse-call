@@ -1,0 +1,51 @@
+:root{
+  /* Text */
+  --text-strong:var(--n-900);
+  --text-body:var(--n-700);
+  --text-muted:var(--n-500);
+  --text-faint:var(--n-400);
+  --text-invert:var(--n-0);
+  --text-accent:var(--teal-600);
+  --text-link:var(--teal-600);
+  --text-link-hover:var(--teal-700);
+
+  /* Surfaces */
+  --surface-page:var(--n-50);
+  --surface-card:var(--n-0);
+  --surface-sunken:var(--n-25);
+  --surface-muted:var(--n-100);
+  --surface-tint:var(--teal-50);
+  --surface-dark:var(--teal-800);
+  --surface-overlay:rgba(15,26,23,.44);
+  --surface-glass:rgba(255,255,255,.72);
+
+  /* Borders */
+  --border-subtle:var(--n-100);
+  --border-default:var(--n-200);
+  --border-strong:var(--n-300);
+  --border-accent:var(--teal-300);
+
+  /* Accents */
+  --accent:var(--teal-500);
+  --accent-hover:var(--teal-600);
+  --accent-press:var(--teal-700);
+  --accent-fg:var(--n-0);
+  --accent-soft:var(--teal-50);
+  --cta:var(--coral-500);
+  --cta-hover:var(--coral-600);
+  --cta-fg:var(--n-0);
+
+  /* Status */
+  --status-success-fg:var(--green-600); --status-success-bg:var(--green-50);
+  --status-warning-fg:#9A6A08;          --status-warning-bg:var(--amber-50);
+  --status-danger-fg:var(--red-600);    --status-danger-bg:var(--red-50);
+  --status-info-fg:var(--blue-600);     --status-info-bg:var(--blue-50);
+  --status-neutral-fg:var(--n-600);     --status-neutral-bg:var(--n-100);
+
+  /* Charts */
+  --chart-grid:var(--n-100);
+  --chart-axis-text:var(--n-400);
+  --chart-track:var(--n-100);
+  --chart-area-top:rgba(14,128,116,.18);
+  --chart-area-bottom:rgba(14,128,116,0);
+}

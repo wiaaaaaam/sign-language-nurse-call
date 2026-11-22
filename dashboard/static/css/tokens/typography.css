@@ -1,0 +1,41 @@
+:root{
+  /* Size ramp — dashboard-native: body is 14px, stat figures carry the hierarchy */
+  --fs-100:11px;
+  --fs-200:12px;
+  --fs-300:13px;
+  --fs-400:14px;
+  --fs-500:16px;
+  --fs-600:18px;
+  --fs-700:20px;
+  --fs-800:24px;
+  --fs-900:30px;
+  --fs-1000:36px;
+  --fs-1100:44px;
+
+  --lh-tight:1.1; /* @kind other */
+  --lh-snug:1.25; /* @kind other */
+  --lh-normal:1.45; /* @kind other */
+  --lh-loose:1.6; /* @kind other */
+
+  --fw-regular:400; /* @kind other */
+  --fw-medium:500; /* @kind other */
+  --fw-semibold:600; /* @kind other */
+  --fw-bold:700; /* @kind other */
+  --fw-extrabold:800; /* @kind other */
+
+  --tracking-figure:-0.03em; /* @kind other */
+  --tracking-display:-0.02em; /* @kind other */
+  --tracking-normal:0em; /* @kind other */
+  --tracking-label:0.06em; /* @kind other */
+
+  /* Roles */
+  --type-figure-lg:var(--fw-extrabold) var(--fs-1100)/var(--lh-tight) var(--font-display); /* @kind font */
+  --type-figure:var(--fw-bold) var(--fs-1000)/var(--lh-tight) var(--font-display); /* @kind font */
+  --type-figure-sm:var(--fw-bold) var(--fs-800)/var(--lh-tight) var(--font-display); /* @kind font */
+  --type-title:var(--fw-bold) var(--fs-700)/var(--lh-snug) var(--font-display); /* @kind font */
+  --type-section:var(--fw-bold) var(--fs-500)/var(--lh-snug) var(--font-ui); /* @kind font */
+  --type-body:var(--fw-medium) var(--fs-400)/var(--lh-normal) var(--font-ui); /* @kind font */
+  --type-body-sm:var(--fw-medium) var(--fs-300)/var(--lh-normal) var(--font-ui); /* @kind font */
+  --type-caption:var(--fw-medium) var(--fs-200)/var(--lh-normal) var(--font-ui); /* @kind font */
+  --type-label:var(--fw-semibold) var(--fs-100)/var(--lh-normal) var(--font-ui); /* @kind font */
+}

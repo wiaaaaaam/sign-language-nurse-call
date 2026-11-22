@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "components.html" import icon %}
+{% block title %}{{ room.room_label }} · Sign Language Call System{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/patient.css') }}">{% endblock %}
+{% block body %}
+<div class="patient">
+  <header class="patient__header">
+    <span class="patient__brand"><img class="brand-logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt=""><span>Sign Language Call System</span></span>
+    <div class="patient__room" id="roomLabel" data-room="{{ room.room_label }}">{{ icon("bed") }}<span>{{ room.room_label }}</span></div>
+    <button type="button" class="patient__staff" id="staffOpen" aria-haspopup="dialog">Change Room</button>
+  </header>
+
+  <ol class="steps" id="steps" aria-label="Your latest message"></ol>
+
+  <main class="patient__body">
+    <div class="camera">
+      <div class="camera__placeholder" id="camPlaceholder" aria-hidden="true">Camera starting…</div>
+      {% if camera_url %}
+        <img class="camera__feed" id="camFeed" src="{{ camera_url }}" alt="" style="opacity: 0">
+      {% endif %}
+      <div class="camera__guide" aria-hidden="true"></div>
+      <div class="camera__status" id="camStatus" role="status"></div>
+    </div>
+
+    <section class="card message-card" aria-label="Your messages">
+      <div class="message-card__latest" id="latest" aria-live="polite" aria-atomic="true"></div>
+      <div class="message-card__history" id="history" hidden>
+        <h2 class="message-card__heading">Earlier today</h2>
+        <ul class="my-messages" id="myMessages"></ul>
+      </div>
+    </section>
+  </main>
+
+
+  <dialog class="dialog" id="staffDialog" aria-labelledby="staffTitle">
+    <h2 id="staffTitle">Change Room?</h2>
+    <p>This is for staff and needs a staff ID and password. Messages keep going to the current room until a new room is saved.</p>
+    <div class="dialog__actions">
+      <button type="button" class="btn btn--lg btn--secondary" id="staffCancel">Cancel</button>
+      <a class="btn btn--lg" href="{{ url_for('bedside_setup') }}">Open Setup</a>
+    </div>
+  </dialog>
+</div>
+{% endblock %}

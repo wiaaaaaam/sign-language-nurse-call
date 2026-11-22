@@ -1,0 +1,123 @@
+:root {
+  --pt-page: #FAF7F5;
+  --pt-ink: #1C1C1C;
+  --pt-muted: #4A4744;
+  --pt-border: #ECE6E1;
+  --pt-teal: #3B8780;
+  --pt-slate: #5580AC;
+  --pt-slate-text: #2F5174;
+  --pt-ok: #40C99B;
+  --pt-ok-bg: #D6F2BA;
+  --pt-warn: #FBC437;
+  --pt-warn-bg: #FFF9E9;
+  --pt-danger-bg: #FDEDEE;
+}
+
+body[data-page="patient"] { background: var(--pt-page); color: var(--pt-ink); }
+.patient { background: var(--pt-page); }
+
+/* Thin light-grey scrollbars without arrows (same as the nurse side) */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CFCAC6; border-radius: 4px; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+@supports not selector(::-webkit-scrollbar) { html, * { scrollbar-width: thin; scrollbar-color: #CFCAC6 transparent; } }
+
+/* ---------------------------------------------------------------- Header */
+.patient__header { min-height: 0; padding: 10px 32px; gap: 20px; background: transparent; border-bottom: 0; }
+.patient__brand { display: inline-flex; align-items: center; gap: 10px; font: 800 21px/1.2 var(--font-display); color: var(--pt-ink); }
+.patient__brand .brand-logo { width: 34px; height: 34px; flex: none; }
+.patient__room { gap: 8px; }
+.patient__room .icon { width: 26px; height: 26px; color: var(--pt-slate); }
+.patient__room span { font: 800 26px/1.1 var(--font-display); color: var(--pt-ink); }
+.patient__staff { height: 36px; padding: 0 12px; border: 1px solid #C9C4C0; border-radius: 10px; background: #fff; font: 600 14px/1 var(--font-display); color: var(--pt-muted); }
+.patient__staff:hover { color: var(--pt-ink); border-color: var(--pt-muted); }
+
+/* ---------------------------------------------------------------- Stepper */
+.steps { margin: 0 32px; padding: 12px 32px; gap: 16px; border-radius: 12px; background: #fff; border: 1px solid var(--pt-border); }
+.step { gap: 10px; }
+.step__mark { width: 30px; height: 30px; box-sizing: border-box; border: 2px solid var(--pt-slate); background: #fff; color: var(--pt-slate-text); font: 800 14px/1 var(--font-display); transition: background-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
+.step__mark .icon { width: 16px; height: 16px; stroke-width: 3; }
+.step__label { font: 700 17px/1.2 var(--font-display); color: var(--pt-muted); }
+.step__rule { height: 3px; border-radius: 2px; background: #D9E3EE; }
+.step__rule::after { background: var(--pt-ok); }   /* green, like the done ticks */
+.step--done .step__mark { border-color: var(--pt-ok); background: var(--pt-ok); color: #fff; }
+.step--done .step__mark .icon { color: #fff; }
+.step--done .step__label { color: var(--pt-muted); font-weight: 800; }
+.step--current .step__mark { border-width: 3px; background: #fff; color: var(--pt-slate-text); box-shadow: 0 0 0 5px rgba(85, 128, 172, .16); animation: ringPulse 2.4s ease-in-out infinite; }
+.step--current .step__label { color: var(--pt-muted); font-weight: 800; }
+.step--failed .step__mark { border: 0; background: var(--icon-error) center / 100% 100% no-repeat; color: transparent; }
+.step--failed .step__mark .icon { display: none; }
+.step--failed .step__label { color: var(--pt-ink); font-weight: 800; }
+.step:has(+ .step--failed) .step__rule::after { background: #FF0000; transform: scaleX(1); }
+@keyframes ringPulse { 0%, 100% { box-shadow: 0 0 0 5px rgba(85, 128, 172, .16); } 50% { box-shadow: 0 0 0 9px rgba(85, 128, 172, .06); } }
+
+/* ---------------------------------------------------------------- Body */
+.patient__body { gap: 24px; padding: 24px 32px 32px; align-items: stretch; }
+
+/* Camera panel */
+.camera { border-radius: 16px; background: var(--pt-teal); }
+.camera__placeholder { color: #fff; font: 800 22px/1.4 var(--font-display); letter-spacing: 0.02em; text-transform: none; }
+.camera__guide { inset: 28px; border: 3px dashed rgba(255, 255, 255, .85); border-radius: 14px; animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: .85; } 50% { opacity: .55; } }
+/* Slim status pill: small coloured dot + text (no icon) */
+/* Inside the frame, lined up with its top-left corner (frame inset 28 + 3px border + 13px gap) */
+.camera__status { left: 44px; top: 44px; z-index: 2; gap: 8px; height: 34px; padding: 0 15px 0 12px; border-radius: 17px; background: #fff; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .45); }
+.camera__status span { font: 700 15px/1.2 var(--font-display); color: var(--pt-ink); }
+.camera__status .pmark { width: 9px; height: 9px; background: var(--pt-ok); }   /* only the dot is coloured */
+.camera__status .pmark .icon { display: none; }
+.camera__status.is-warning .pmark { background: var(--pt-warn); }
+.camera__status.is-danger .pmark { background: #F14E64; color: transparent; font-size: 0; }
+.camera__status.is-warning { background: #fff; }
+.camera__status.is-danger { background: #fff; }
+
+/* Status marks: filled circles, white glyph; errors use the red "!" icon */
+.pmark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 800 15px/1 var(--font-display); }
+.pmark .icon { width: 14px; height: 14px; color: #fff; stroke-width: 2.6; }
+.pmark--ok { background: var(--pt-ok); }
+.pmark--warning { background: var(--pt-warn); }
+.pmark--danger { background: var(--icon-error) center / 100% 100% no-repeat; color: transparent; }
+.pmark--danger .icon { display: none; }
+.camera__status .pmark .is-spinning { animation: spin 1.6s linear infinite; }
+
+/* Message panel */
+.message-card { border-radius: 16px; background: #fff; border: 1px solid var(--pt-border); box-shadow: none; justify-content: center; }
+.message-card__latest, .message-card__latest:is(.is-tint, .is-warning, .is-danger) { padding: 32px 32px 20px; background: transparent; border-bottom: 0; }
+.message-card:not(.has-history) .message-card__latest { flex: 0 0 auto; }
+.message-card__history { padding: 4px 32px 32px; }
+.ppill { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 12px; border-radius: 12px; font: 800 18px/1 var(--font-display); color: var(--pt-ink); animation: popIn .45s .1s cubic-bezier(.2, .8, .2, 1) both; }
+.ppill--ok, .ppill--warning { height: auto; padding: 0; gap: 8px; background: none; }
+.ppill--ok { color: #0F6E56; }
+.ppill--warning { color: #8A5A00; }
+.ppill--danger { background: var(--pt-danger-bg); border: 1.5px solid transparent; }
+.ppill--ok .pmark, .ppill--warning .pmark { width: 20px; height: 20px; background: transparent; }
+.ppill--ok .pmark { color: #1D9E75; }
+.ppill--warning .pmark { color: #D99A0B; }
+.ppill--ok .pmark .icon, .ppill--warning .pmark .icon { width: 20px; height: 20px; color: currentColor; stroke-width: 2.4; }
+.latest__message { margin-top: 18px; font: 800 56px/1.05 var(--font-display); color: var(--pt-ink); }
+.latest__message.is-long { font-size: 44px; }
+.latest__empty { margin-top: 18px; font: 800 36px/1.15 var(--font-display); color: var(--pt-ink); }
+.latest__body, .message-card__latest.is-danger .latest__body { margin-top: 14px; font: 400 21px/1.55 var(--font-display); color: var(--pt-ink); }
+.message-card__heading { margin: 8px 0 4px; font: 800 16px/1.3 var(--font-display); letter-spacing: .04em; text-transform: uppercase; color: var(--pt-muted); }
+.my-messages { margin-top: 0; }
+.my-message { gap: 14px; padding: 14px 0; border-bottom: 0; border-top: 1px solid #F0EBE7; }
+.my-message__text { font: 800 21px/1.2 var(--font-display); color: var(--pt-ink); }
+.my-message__time { font: 400 15px/1.4 var(--font-display); color: var(--pt-muted); }
+.my-status { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font: 800 16px/1.2 var(--font-display); color: var(--pt-ink); white-space: nowrap; }
+.my-status .pmark { width: 20px; height: 20px; font-size: 13px; }
+.my-status .pmark .icon { width: 12px; height: 12px; }
+
+/* Gentle entrance */
+@keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(.92); } 60% { opacity: 1; transform: scale(1.03); } 100% { transform: scale(1); } }
+.steps { animation: riseIn .55s cubic-bezier(.2, .8, .2, 1) both; }
+.camera { animation: riseIn .55s .12s cubic-bezier(.2, .8, .2, 1) both; }
+.message-card { animation: riseIn .55s .24s cubic-bezier(.2, .8, .2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .steps, .camera, .message-card, .ppill, .camera__guide, .step--current .step__mark { animation: none; }
+}
+@media (max-width: 900px) {
+  .steps { margin: 0 16px; padding: 14px 18px; }
+  .patient__header, .patient__body { padding-left: 16px; padding-right: 16px; }
+}

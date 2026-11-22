@@ -1,0 +1,102 @@
+/* Sign Language Call System: nurse sign-in page. Loaded only by templates/login.html, on top of app.css.
+   One rounded card on the off-white page: a photo panel on the left, the sign-in form on the right. */
+
+body[data-page="login"] { background: #FAF7F5; }
+.login { min-height: 100vh; box-sizing: border-box; padding: 32px; display: flex; align-items: center; justify-content: center; background: #FAF7F5; color: #1C1C1C; }
+.has-bar .login { padding-bottom: 96px; }   /* room for the prototype bar in demo mode */
+
+.login-frame { width: min(1040px, 100%); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; padding: 16px; border-radius: 30px; background: #FFFFFF; border: 1px solid #E8E1DC; box-shadow: 0 30px 60px -40px rgba(28, 28, 28, .25); }
+
+.login-photo { flex: 1 1 400px; min-height: 520px; position: relative; overflow: hidden; border-radius: 22px; background: #E7F1F0; }
+.login-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% 60%; }
+
+.login-main { flex: 1 1 360px; display: flex; align-items: center; justify-content: center; padding: 36px 20px; }
+.login-form { width: min(330px, 100%); display: flex; flex-direction: column; }
+.login-brand { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; font: 800 20px/1.2 var(--font-display); letter-spacing: -0.01em; color: #1C1C1C; }
+.login-title { margin: 24px 0 0; text-align: center; font: 800 27px/1.15 var(--font-display); color: #1C1C1C; }
+.login-lede { margin: 8px 0 28px; text-align: center; font: 400 14px/1.5 var(--font-display); color: #4A4744; }
+
+.login-label { font: 700 13px/1.3 var(--font-display); color: #4A4744; }
+.login-label--gap { margin-top: 22px; }
+/* Underline fields: a label above, a single line under the text */
+.login-input { display: block; width: 100%; box-sizing: border-box; height: 42px; padding: 0 2px; border: 0; border-bottom: 2px solid #8A837E; border-radius: 0; background: transparent; font: 600 16px/1 var(--font-display); color: #1C1C1C; caret-color: #3B8780; outline: none; transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+.login-input::placeholder { color: #6F6965; font-weight: 400; }
+.login-input:hover { border-bottom-color: #4A4744; }
+.login-input:focus { border-bottom-color: #3B8780; box-shadow: 0 2px 0 0 #3B8780; }
+.login-input[aria-invalid="true"] { border-bottom-color: #F14E64; }
+
+.login-password { position: relative; }
+.login-password .login-input { padding-right: 48px; }
+.login-password__toggle { position: absolute; right: 0; top: 1px; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 20px; background: transparent; color: #4A4744; cursor: pointer; }
+.login-password__toggle:hover { background: #F1ECE8; }
+.login-password__toggle .icon { width: 19px; height: 19px; color: #4A4744; }
+.login-password__hide, .login-password__toggle[aria-pressed="true"] .login-password__show { display: none; }
+.login-password__toggle[aria-pressed="true"] .login-password__hide { display: inline-block; }
+
+.login-submit { margin-top: 32px; height: 48px; border: 0; border-radius: 24px; background: #3B8780; color: #FFFFFF; font: 800 18.7px/1 var(--font-display); cursor: pointer; box-shadow: 0 12px 24px -14px rgba(59, 135, 128, .8); transition: filter var(--dur-fast) var(--ease-out); }
+.login-submit:hover { filter: brightness(.93); }
+.login-submit:focus-visible, .login-password__toggle:focus-visible { outline: 3px solid #3B8780; outline-offset: 2px; }
+
+.login-note { margin: 18px 0 0; display: flex; align-items: center; justify-content: center; gap: 7px; font: 400 12.5px/1.3 var(--font-display); color: #4A4744; text-align: center; }
+.login-note .icon { width: 16px; height: 16px; flex: none; color: #4A4744; }
+
+/* Wrong password / locked / no accounts: the same alert style as the dashboard */
+.login-alert { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 20px; padding: 10px 12px; border-radius: 10px; background: #FDEDEE; font: 600 13.5px/1.4 var(--font-display); color: #1C1C1C; }
+.login-alert--warning { background: #FFF9E9; font-weight: 400; }
+.login-alert__mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--icon-error) center / 100% 100% no-repeat; color: transparent; font: 800 13px/1 var(--font-display); }
+.login-alert--warning .login-alert__mark { background: #FBC437; color: #fff; }
+.login-alert code { font-size: 13px; background: rgba(0, 0, 0, .05); padding: 1px 5px; border-radius: 4px; }
+
+@media (max-width: 960px) {
+  .login-photo { min-height: 260px; flex-basis: 100%; }
+  .login-main { padding: 24px 8px 32px; }
+}
+@media (max-width: 640px) {
+  .login { padding: 12px; }
+  .login-frame { padding: 12px; border-radius: 24px; }
+  .login-photo { display: none; }   /* on a phone the form comes first */
+}
+
+/* ---------------------------------------------------------------- Bedside setup (same card, extra room field) */
+body[data-page="setup"] { background: #FAF7F5; }
+.login-input--room { height: 64px; font: 800 40px/1 var(--font-display); }
+.setup__staff { display: flex; flex-direction: column; margin-top: 28px; padding-top: 22px; border-top: 1px solid #F0EBE7; }
+.setup__error { margin: 24px 0 0; }
+.login-photo { min-height: 520px; }
+/* Setup photo: keep the bed, pillow and the wall nurse call button in frame */
+.login-photo--setup img { object-position: 100% 55%; }
+/* Setup card: same size and shape as the sign-in card; its longer form uses tighter spacing to fit */
+body[data-page="setup"] .login-main { padding: 0 16px; }
+body[data-page="setup"] .login-brand { font-size: 18px; }
+body[data-page="setup"] .login-title { margin-top: 8px; font-size: 24px; }
+body[data-page="setup"] .login-lede { margin-bottom: 16px; font-size: 13.5px; }
+body[data-page="setup"] .login-input { height: 38px; }
+body[data-page="setup"] .login-input--room { height: 54px; font-size: 34px; }
+body[data-page="setup"] .setup__staff { margin-top: 16px; padding-top: 14px; }
+body[data-page="setup"] .login-label--gap { margin-top: 16px; }
+body[data-page="setup"] .login-password__toggle { top: -1px; }
+body[data-page="setup"] .setup__error { margin-top: 14px; }
+body[data-page="setup"] .login-submit { margin-top: 20px; height: 44px; font-size: 17px; }
+body[data-page="setup"] .login-note { margin-top: 14px; }
+
+/* Gentle entrance (sign-in and setup) */
+@keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes slowZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(.94); } 60% { opacity: 1; transform: scale(1.02); } 100% { transform: scale(1); } }
+.login-frame { animation: riseIn .55s cubic-bezier(.2, .8, .2, 1) both; }
+.login-photo img { animation: slowZoom 1.6s cubic-bezier(.2, .8, .2, 1) both; }
+.login-form { animation: riseIn .55s .12s cubic-bezier(.2, .8, .2, 1) both; }
+.login-alert { animation: popIn .45s .2s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .login-frame, .login-photo img, .login-form, .login-alert { animation: none; } }
+
+/* Edge adds its own "show password" eye; hide it so only our toggle shows. */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear { display: none; }
+
+/* Bedside setup: the card keeps the same size with or without the error message.
+   Room for a two-line message is kept at the bottom, so the error appears without moving anything above it. */
+body[data-page="setup"] .login-form { min-height: 520px; }
+
+/* Logo next to the product name */
+.login-brand .brand-logo { width: 34px; height: 34px; flex: none; }
+body[data-page="setup"] .login-brand .brand-logo { width: 30px; height: 30px; }

@@ -26,7 +26,7 @@ UPPER_BODY_CONNECTIONS = [
     (11, 23), (12, 24), (23, 24),                       # torso
 ]
 
-
+# Loads MediaPipe's hand and body models and runs them on each camera frame.
 class LandmarkExtractor:
 
     def __init__(self):
@@ -50,7 +50,6 @@ class LandmarkExtractor:
         self._last_ts = -1
 
     def _timestamp(self):
-        # Video mode needs timestamps that always increase
         ts = int(time.monotonic() * 1000)
         if ts <= self._last_ts:
             ts = self._last_ts + 1
@@ -73,7 +72,7 @@ class LandmarkExtractor:
     def __exit__(self, *args):
         self.close()
 
-
+# Turns MediaPipe's results for one frame into 258 numbers
 def extract_keypoints(pose_result, hand_result):
 
     if not pose_result.pose_landmarks:
@@ -103,7 +102,7 @@ def extract_keypoints(pose_result, hand_result):
 
     return np.concatenate([pose.flatten(), left.flatten(), right.flatten()])
 
-
+# Draws the detected body and hand points on the frame (for testing)
 def draw_landmarks(frame, pose_result, hand_result):
 
     h, w = frame.shape[:2]

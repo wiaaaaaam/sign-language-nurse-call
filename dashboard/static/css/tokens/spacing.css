@@ -1,0 +1,31 @@
+:root{
+  --sp-0:0px;
+  --sp-1:2px;
+  --sp-2:4px;
+  --sp-3:6px;
+  --sp-4:8px;
+  --sp-5:10px;
+  --sp-6:12px;
+  --sp-7:16px;
+  --sp-8:20px;
+  --sp-9:24px;
+  --sp-10:28px;
+  --sp-11:32px;
+  --sp-12:40px;
+  --sp-13:48px;
+  --sp-14:64px;
+
+  /* Layout constants lifted off the source screens */
+  --gutter-card:var(--sp-7);      /* 16px gap between cards in a grid */
+  --pad-card:var(--sp-8);         /* 20px card padding */
+  --pad-card-tight:var(--sp-7);
+  --pad-shell:var(--sp-9);        /* 24px page shell padding */
+  --rail-sidebar:72px;            /* icon-only rail */
+  --rail-sidebar-wide:216px;      /* labelled sidebar */
+  --rail-right:316px;             /* agenda / calendar rail */
+  --h-topbar:64px; /* @kind spacing */
+  --h-row:52px; /* @kind spacing */
+  --h-control:38px;
+  --h-control-sm:32px;
+  --h-control-lg:44px;
+}
